@@ -45,7 +45,7 @@ const uiContent = {
         },
         hero: {
             kicker: 'Développeur',
-            description: "Je transforme des besoins concrets en produits web et mobile fiables, en combinant vision produit, développement full-stack et développement assisté par l’IA.",
+            description: "Je conçois et développe des produits web et mobile autour des gestes du quotidien. Je pars de ce que les gens essaient de faire, je simplifie les étapes et je teste le parcours avant de livrer.",
             pill1: 'Disponible pour missions produit',
             pill2: 'Développement assisté par l’IA',
             pill3: 'Web, mobile et full-stack',
@@ -62,8 +62,7 @@ const uiContent = {
             text2: "J’utilise des assistants IA pour clarifier un problème, explorer des solutions et accélérer certaines tâches de développement. Je relis le code, je teste le résultat et je garde la main sur les choix techniques et la validation finale.",
             stats: {
                 experience: "Ans d'expérience",
-                projects: 'Projets réalisés',
-                tech: 'Technologies utilisées'
+                projects: 'Projets réalisés'
             }
         },
         collaboration: {
@@ -199,7 +198,7 @@ const uiContent = {
         },
         hero: {
             kicker: 'Developer',
-            description: 'I turn concrete needs into reliable web and mobile products by combining product thinking, full-stack development, and AI-assisted development workflows.',
+            description: 'I design and build web and mobile products around everyday tasks. I start with what people are trying to do, simplify the steps, and test the workflow before shipping.',
             pill1: 'Available for product work',
             pill2: 'AI-assisted development',
             pill3: 'Web, mobile, and full-stack',
@@ -216,8 +215,7 @@ const uiContent = {
             text2: 'I use AI assistants to clarify problems, explore solutions, and speed up parts of development. I review the code, test the results, and remain responsible for technical decisions and final validation.',
             stats: {
                 experience: 'Years of experience',
-                projects: 'Completed projects',
-                tech: 'Technologies used'
+                projects: 'Completed projects'
             }
         },
         collaboration: {
@@ -338,8 +336,8 @@ const projects = [
         id: 16,
         title: { fr: 'Study Quest', en: 'Study Quest' },
         description: {
-            fr: 'Application web installable qui transforme des objectifs et des révisions en quêtes, avec cartes à créer, épreuves et un personnage qui évolue.',
-            en: 'Installable web app that turns personal goals and study sessions into quests, with custom cards, trials, and an evolving character.'
+            fr: "Pour celles et ceux qui révisent, j’ai transformé les objectifs et les séances en quêtes. On crée ses cartes de révision et on progresse hors ligne, sans compte.",
+            en: "For people studying, I turned goals and study sessions into quests. You can make flashcards and keep progressing offline, without an account."
         },
         technologies: ['React', 'TypeScript', 'Vite', 'PWA'],
         image: 'assets/projects/study-quest.jpg',
@@ -361,8 +359,8 @@ const projects = [
         id: 15,
         title: { fr: 'Identity Pro', en: 'Identity Pro' },
         description: {
-            fr: "Plateforme d'identité professionnelle reliée aux cartes NFC, avec profils publics actualisables, vCards, QR codes, actions de contact et statistiques respectueuses de la vie privée.",
-            en: 'Professional identity platform connected to NFC cards, with updatable public profiles, vCards, QR codes, contact actions, and privacy-conscious analytics.'
+            fr: "Pour les professionnels qui réseautent, j’ai relié une carte NFC à un profil qu’ils peuvent mettre à jour sans réimprimer la carte.",
+            en: "For professionals who network, I connected an NFC card to a profile they can update without reprinting the card."
         },
         technologies: ['Next.js', 'TypeScript', 'Neon', 'Drizzle ORM', 'Neon Auth', 'Vercel Blob'],
         image: 'assets/projects/identity-pro-home.jpg',
@@ -385,8 +383,8 @@ const projects = [
         id: 14,
         title: { fr: 'ELIMU', en: 'ELIMU' },
         description: {
-            fr: "Plateforme de gestion scolaire pour la RDC qui réunit frais, paiements, reçus, suivi pédagogique, communication et espace famille dans des parcours adaptés à chaque rôle.",
-            en: 'School management platform for the DRC that brings fees, payments, receipts, academic follow-up, communication, and family access into role-specific workflows.'
+            fr: "J’ai conçu un suivi des frais scolaires où la caisse enregistre un paiement, la direction le vérifie et les familles retrouvent leurs soldes et reçus.",
+            en: "I designed a school fee workflow where cashiers record payments, administrators check them, and families can find their balances and receipts."
         },
         technologies: ['Next.js', 'TypeScript', 'Neon', 'PostgreSQL', 'Drizzle ORM', 'Neon Auth'],
         image: 'assets/projects/elimu-dashboard.png',
@@ -409,8 +407,8 @@ const projects = [
         id: 13,
         title: { fr: 'Presence Plus', en: 'Presence Plus' },
         description: {
-            fr: "Plateforme académique full-stack qui fiabilise le suivi des présences avec pointage QR, espaces par rôle, corrections traçables, statistiques et exports.",
-            en: 'Full-stack academic platform that makes attendance tracking reliable through QR check-in, role-based workspaces, traceable corrections, analytics, and exports.'
+            fr: "Pour les établissements, j’ai conçu le suivi au-delà du QR : les retards et absences sont comptés, et chaque correction garde une trace.",
+            en: "I designed attendance tracking for schools beyond the QR scan: late arrivals and absences are recorded, and corrections leave an audit trail."
         },
         technologies: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'QR Code', 'PWA'],
         image: 'assets/projects/presence-plus-home.png',
@@ -433,8 +431,8 @@ const projects = [
         id: 1,
         title: { fr: 'OnEkana Agency', en: 'OnEkana Agency' },
         description: {
-            fr: "Plateforme vitrine bilingue pour une agence de marketing urbain et mobile, avec parcours multi-pages, contenus FR/EN et expérience visuelle interactive.",
-            en: 'Bilingual showcase platform for an urban and mobile marketing agency, with multi-page navigation, FR/EN content, and an interactive visual experience.'
+            fr: "J’ai contribué à la vitrine bilingue d’une régie publicitaire pour aider ses prospects à comparer les offres, voir les réalisations et trouver le bon contact.",
+            en: "I contributed to a bilingual advertising agency site so prospective clients can compare offers, see past work, and find the right contact."
         },
         technologies: ['React', 'Vite', 'React Router', 'JavaScript', 'Lucide React'],
         image: 'assets/projects/onekana-logo.png',
@@ -458,8 +456,8 @@ const projects = [
         id: 2,
         title: { fr: 'Mr. Delivery', en: 'Mr. Delivery' },
         description: {
-            fr: "Landing/app de livraison rapide à Lubumbashi avec assistant WhatsApp, capture GPS, suivi colis, QR facture, console opérateur et stockage Neon PostgreSQL.",
-            en: 'Delivery landing/app for Lubumbashi with WhatsApp order assistant, GPS capture, parcel tracking, invoice QR codes, operator console, and Neon PostgreSQL storage.'
+            fr: "Pour un service de livraison, j’ai relié la commande sur WhatsApp, le suivi du colis côté client et la console de l’équipe.",
+            en: "For a delivery business, I connected WhatsApp ordering, customer parcel tracking, and the team’s operations console."
         },
         technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Neon', 'PostgreSQL', 'GSAP'],
         image: 'assets/projects/mr-delivery-logo.png',
@@ -483,8 +481,8 @@ const projects = [
         id: 3,
         title: { fr: 'Hakuna Matata Market', en: 'Hakuna Matata Market' },
         description: {
-            fr: "Application Expo de marketplace locale pensée pour la vente, la location et la livraison, avec deux espaces distincts pour les clients et l'administration.",
-            en: 'Expo marketplace app built for local sales, rentals, and delivery, with dedicated client and admin experiences.'
+            fr: "Pour un marché local, j’ai conçu un panier qui combine achats et locations, avec un espace distinct pour l’équipe qui traite les commandes.",
+            en: "For a local marketplace, I built a cart that handles purchases and rentals together, with a separate workspace for the team processing orders."
         },
         technologies: ['Expo', 'React Native', 'TypeScript', 'AsyncStorage'],
         image: 'https://plus.unsplash.com/premium_photo-1681426728047-2164a00fe3dc?w=500&auto=format&fit=crop&q=60',
@@ -507,8 +505,8 @@ const projects = [
         id: 4,
         title: { fr: 'KULIPA', en: 'KULIPA' },
         description: {
-            fr: "Application mobile de facturation orientée usage métier, avec tableau de bord, gestion client et suivi précis des statuts de facture.",
-            en: 'Business-focused invoicing mobile app with dashboard, client management, and precise invoice status tracking.'
+            fr: "Pour les professionnels qui facturent sur téléphone, j’ai conçu des écrans qui distinguent les factures à suivre de celles déjà réglées.",
+            en: "For professionals who invoice on their phones, I built screens that separate outstanding invoices from paid ones."
         },
         technologies: ['Expo', 'React Native', 'TypeScript', 'Zustand'],
         image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop&q=60',
@@ -531,8 +529,8 @@ const projects = [
         id: 5,
         title: { fr: 'Crypto Price Tracker', en: 'Crypto Price Tracker' },
         description: {
-            fr: "Application web et mobile de suivi crypto en temps réel, conçue avec une stack moderne et une base prête pour des fonctionnalités plus avancées.",
-            en: 'Real-time crypto tracking app for web and mobile, built on a modern stack and prepared for more advanced product features.'
+            fr: "Pour suivre les cours des cryptomonnaies sur web ou mobile, j’ai rendu les prix faciles à parcourir et ajouté un rafraîchissement manuel.",
+            en: "For people tracking crypto prices on web or mobile, I made quotes easy to scan and added manual refresh."
         },
         technologies: ['Expo', 'React Native', 'TypeScript', 'tRPC', 'Drizzle ORM'],
         image: 'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=500&auto=format&fit=crop&q=60',
@@ -555,8 +553,8 @@ const projects = [
         id: 6,
         title: { fr: 'Vinkora', en: 'Vinkora' },
         description: {
-            fr: "Plateforme de création et de personnalisation de QR codes professionnels, avec exports haute définition, historique local et expérience PWA.",
-            en: 'Platform for creating and customizing professional QR codes, with high-resolution exports, local history, and a PWA experience.'
+            fr: "Pour les pros et créateurs, j’ai conçu un studio pour personnaliser et exporter un QR code sans compte, avec génération dans le navigateur.",
+            en: "For professionals and creators, I built a studio to customize and export QR codes right in the browser, without an account."
         },
         technologies: ['Next.js', 'React', 'TypeScript', 'Prisma', 'Neon', 'PostgreSQL', 'PWA', 'QR Code'],
         image: 'assets/projects/vinkora-logo.png',
@@ -580,8 +578,8 @@ const projects = [
         id: 7,
         title: { fr: 'Rafiki Écolier', en: 'Rafiki Ecolier' },
         description: {
-            fr: "Plateforme éducative interactive pensée pour les enfants, avec quiz, jeux et parcours progressif pour rendre l'apprentissage plus engageant.",
-            en: 'Interactive educational platform for children, using quizzes, games, and progressive learning paths to make learning more engaging.'
+            fr: "Pour les enfants, j’ai travaillé sur une interface où l’on avance par petits défis, entre quiz et jeux, plutôt que par longues leçons.",
+            en: "For children, I worked on an interface that turns learning into short challenges with quizzes and games instead of long lessons."
         },
         technologies: ['HTML', 'CSS', 'JavaScript', 'SCSS'],
         image: 'https://images.unsplash.com/photo-1588072432836-e10032774350?w=500&auto=format&fit=crop&q=60',
@@ -604,8 +602,8 @@ const projects = [
         id: 8,
         title: { fr: 'App Web Constellation', en: 'Constellation Web App' },
         description: {
-            fr: "Site de présentation d'entreprise conçu pour mettre en avant l'activité, les services et la vision de marque dans une interface claire.",
-            en: 'Company presentation website built to highlight the business, services, and brand vision through a clear interface.'
+            fr: "J’ai développé la vitrine de Constellation pour que ses prospects comprennent d’un coup d’œil ce que l’entreprise fait et quels services elle propose.",
+            en: "I built Constellation’s company site so prospective clients can quickly understand what the business does and what services it offers."
         },
         technologies: ['React', 'CSS', 'JavaScript', 'Tailwind CSS'],
         image: 'assets/constellation.jpg',
@@ -628,8 +626,8 @@ const projects = [
         id: 10,
         title: { fr: 'Menu City', en: 'Menu City' },
         description: {
-            fr: "Application mobile cross-platform pour découvrir un restaurant proche, partager une sortie et préparer des interactions sociales simples.",
-            en: 'Cross-platform mobile app to discover nearby restaurants, share outings, and prepare lightweight social interactions.'
+            fr: "Pour les personnes qui cherchent où manger, j’ai conçu une interface mobile pour repérer les restaurants et parcourir les options avant de choisir.",
+            en: "For people deciding where to eat, I designed a mobile interface to find restaurants and browse options before choosing."
         },
         technologies: ['React Native', 'TypeScript', 'CSS'],
         image: 'https://images.unsplash.com/photo-1539136788836-5699e78bfc75?w=500&auto=format&fit=crop&q=60',
@@ -652,8 +650,8 @@ const projects = [
         id: 11,
         title: { fr: 'School Manage', en: 'School Manage' },
         description: {
-            fr: "Assistant scolaire web capable de répondre rapidement sur des élèves, paiements, classes ou événements via une interface de chatbot simple.",
-            en: 'Web-based school assistant able to answer quickly about students, payments, classes, and events through a simple chatbot interface.'
+            fr: "Pour les équipes scolaires, j’ai prototypé un assistant qui retrouve un horaire, une absence ou un paiement à partir d’une question simple.",
+            en: "For school teams, I prototyped an assistant that can look up a schedule, absence, or payment from a simple question."
         },
         technologies: ['Node.js', 'Express', 'JavaScript', 'HTML', 'CSS'],
         image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&auto=format&fit=crop&q=60',
@@ -676,8 +674,8 @@ const projects = [
         id: 12,
         title: { fr: 'Portfolio Personnel', en: 'Personal Portfolio' },
         description: {
-            fr: "Portfolio immersif conçu pour présenter mon profil, mes compétences et mes projets dans une expérience visuelle forte et plus crédible côté recruteur.",
-            en: 'Immersive portfolio built to present my profile, skills, and projects through a strong visual experience with clearer recruiter value.'
+            fr: "J’ai créé ce portfolio pour que clients et recruteurs puissent explorer mes projets, consulter une démo ou me contacter directement.",
+            en: "I built this portfolio so clients and recruiters can explore my work, open a demo, or contact me directly."
         },
         technologies: ['HTML', 'CSS', 'JavaScript'],
         image: 'https://images.unsplash.com/photo-1663882658055-40f1d4249867?w=500&auto=format&fit=crop&q=60',
