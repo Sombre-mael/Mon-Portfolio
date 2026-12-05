@@ -123,11 +123,11 @@ const uiContent = {
             titlePrefix: 'Mes',
             titleAccent: 'projets',
             intro: 'Une sélection de produits web et mobile qui montre comment je transforme un besoin concret en expérience utile, architecture fiable et solution prête à évoluer.',
-            featuredTitle: 'Projets phares',
-            featuredLead: 'Trois produits que j’ai conçus autour de besoins concrets.',
-            featuredLabels: ['Gestion scolaire', 'Présences académiques', 'Identité numérique · NFC'],
-            otherTitle: 'Autres réalisations',
-            otherHint: 'Explorer les autres projets',
+            selection: 'Sélection de réalisations',
+            pagination: 'Navigation entre les projets',
+            directoryKicker: 'Index des réalisations',
+            directoryTitle: 'Parcourir les projets',
+            directoryHint: 'Sélectionnez un projet pour l’afficher.',
             status: {
                 live: 'En ligne',
                 progress: 'En cours',
@@ -135,9 +135,11 @@ const uiContent = {
             },
             demo: 'Démo',
             demoSoon: 'Démo bientôt disponible',
+            previous: 'Projet précédent',
+            next: 'Projet suivant',
             viewCode: 'Voir le code',
             githubProfile: 'Profil GitHub',
-            caseDetails: 'Voir le projet',
+            more: 'En savoir plus ->',
             modal: {
                 closeLabel: 'Fermer la fenêtre',
                 description: 'Description',
@@ -275,11 +277,11 @@ const uiContent = {
             titlePrefix: 'My',
             titleAccent: 'projects',
             intro: 'A selection of web and mobile products showing how I turn concrete needs into useful experiences, reliable architecture, and solutions ready to evolve.',
-            featuredTitle: 'Featured projects',
-            featuredLead: 'Three products I designed to solve practical problems.',
-            featuredLabels: ['School management', 'Academic attendance', 'Digital identity · NFC'],
-            otherTitle: 'Other work',
-            otherHint: 'Browse more projects',
+            selection: 'Selected work',
+            pagination: 'Project navigation',
+            directoryKicker: 'Project index',
+            directoryTitle: 'Browse the projects',
+            directoryHint: 'Select a project to bring it into view.',
             status: {
                 live: 'Live',
                 progress: 'In progress',
@@ -287,9 +289,11 @@ const uiContent = {
             },
             demo: 'Demo',
             demoSoon: 'Demo coming soon',
+            previous: 'Previous project',
+            next: 'Next project',
             viewCode: 'View code',
             githubProfile: 'GitHub profile',
-            caseDetails: 'View project',
+            more: 'Learn more ->',
             modal: {
                 closeLabel: 'Close window',
                 description: 'Overview',
@@ -713,6 +717,9 @@ let targetY = 0;
 let mouseX = 0;
 let mouseY = 0;
 let currentOpenProjectId = null;
+let activeProjectIndex = 0;
+let projectTouchStartX = 0;
+let projectTouchStartY = 0;
 let animationFrameId = null;
 let lastFocusedElement = null;
 
@@ -1341,109 +1348,313 @@ function resetSkill3D(index) {
     mesh.material.opacity = 0.72;
 }
 
-// Deliberate editorial order, independent of the project catalogue.
-const featuredProjectIds = [14, 13, 15];
-
 function initProjects() {
-    const container = document.getElementById('projects-container');
-    if (!container) return;
+    let container = document.getElementById('projects-container');
+    if (!container) {
+        return;
+    }
 
-    const featured = featuredProjectIds.map(id => projects.find(project => project.id === id)).filter(Boolean);
-    const others = projects.filter(project => !featuredProjectIds.includes(project.id));
-    const wasOpen = container.querySelector('.project-archive')?.open ?? false;
+    const freshContainer = container.cloneNode(false);
+    container.replaceWith(freshContainer);
+    container = freshContainer;
 
-    const heading = document.createElement('h3');
-    heading.className = 'project-featured-heading';
-    heading.textContent = getUiText('projects.featuredTitle');
+    container.replaceChildren();
+    container.className = 'projects-showcase';
 
-    const lead = document.createElement('p');
-    lead.className = 'project-featured-lead';
-    lead.textContent = getUiText('projects.featuredLead');
+    const carousel = document.createElement('div');
+    carousel.className = 'projects-carousel';
+    carousel.tabIndex = 0;
+    carousel.setAttribute('role', 'region');
+    carousel.setAttribute('aria-label', getUiText('projects.titleAccent'));
 
-    const highlights = document.createElement('div');
-    highlights.className = 'project-highlights';
-    highlights.append(...featured.map((project, index) => createPortfolioCard(project, index)));
+    const viewport = document.createElement('div');
+    viewport.className = 'projects-carousel-viewport';
+    viewport.dataset.testid = 'projects-carousel-viewport';
 
-    const archive = document.createElement('details');
-    archive.className = 'project-archive';
-    archive.open = wasOpen;
+    projects.forEach((project, index) => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.dataset.testid = `project-${project.id}`;
+        card.dataset.projectIndex = String(index);
 
-    const summary = document.createElement('summary');
-    const title = document.createElement('span');
-    title.className = 'project-archive-title';
-    title.textContent = getUiText('projects.otherTitle');
-    const count = document.createElement('span');
-    count.className = 'project-archive-count';
-    count.textContent = String(others.length);
-    const hint = document.createElement('span');
-    hint.className = 'project-archive-hint';
-    hint.textContent = getUiText('projects.otherHint');
-    summary.append(title, count, hint);
+        const imageWrapper = document.createElement('div');
+        imageWrapper.className = 'project-image-wrapper';
+        if (project.imageType === 'logo') {
+            imageWrapper.classList.add('is-logo-tile');
+        }
 
-    const grid = document.createElement('div');
-    grid.className = 'project-archive-grid';
-    grid.append(...others.map(project => createPortfolioCard(project)));
-    archive.append(summary, grid);
+        const image = document.createElement('img');
+        image.className = 'project-image';
+        image.src = project.image;
+        image.alt = getLocalizedValue(project.title);
+        image.loading = index === 0 ? 'eager' : 'lazy';
 
-    container.replaceChildren(heading, lead, highlights, archive);
+        const overlay = document.createElement('div');
+        overlay.className = 'project-overlay';
+
+        const imageIndex = document.createElement('span');
+        imageIndex.className = 'project-image-index';
+        imageIndex.textContent = `${String(index + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
+
+        imageWrapper.append(image, overlay, imageIndex);
+
+        const content = document.createElement('div');
+        content.className = 'project-content';
+
+        const header = document.createElement('div');
+        header.className = 'project-header';
+
+        const titleGroup = document.createElement('div');
+        titleGroup.className = 'project-title-group';
+
+        const title = document.createElement('h3');
+        title.className = 'project-title';
+        title.textContent = getLocalizedValue(project.title);
+
+        titleGroup.appendChild(title);
+
+        header.append(titleGroup, createStatusBadge(project.status));
+
+        const description = document.createElement('p');
+        description.className = 'project-description';
+        description.textContent = getLocalizedValue(project.description);
+
+        const techList = document.createElement('div');
+        techList.className = 'project-tech';
+        project.technologies.forEach((tech) => techList.appendChild(createTechTag(tech)));
+
+        const links = document.createElement('div');
+        links.className = 'project-links';
+        if (project.status !== 'code') {
+            links.appendChild(createProjectAnchor(project.demoUrl, getUiText('projects.demo'), `demo-link-${project.id}`, true));
+        }
+
+        if (!project.hideCode) {
+            links.appendChild(createProjectAnchor(project.codeUrl, getLocalizedValue(project.codeLabel) || getUiText('projects.viewCode'), `code-link-${project.id}`, false));
+        }
+
+        links.appendChild(createMoreButton(project.id));
+
+        content.append(header, description, techList, links);
+        card.append(imageWrapper, content);
+
+        card.classList.add('visible');
+
+        viewport.appendChild(card);
+    });
+
+    const controls = document.createElement('div');
+    controls.className = 'projects-carousel-controls';
+
+    const previousButton = createProjectNavButton('previous', '‹');
+    const nextButton = createProjectNavButton('next', '›');
+    const navigation = document.createElement('div');
+    navigation.className = 'projects-carousel-navigation';
+
+    const position = document.createElement('div');
+    position.className = 'projects-carousel-position';
+    position.setAttribute('aria-live', 'polite');
+
+    const positionLabel = document.createElement('span');
+    positionLabel.className = 'projects-carousel-label';
+    positionLabel.textContent = getUiText('projects.selection');
+
+    const activeTitle = document.createElement('strong');
+    activeTitle.className = 'projects-carousel-active-title';
+
+    const counter = document.createElement('span');
+    counter.className = 'projects-carousel-counter';
+
+    position.append(positionLabel, activeTitle, counter);
+
+    const dots = document.createElement('div');
+    dots.className = 'projects-carousel-dots';
+    dots.dataset.testid = 'projects-carousel-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', getUiText('projects.pagination'));
+
+    projects.forEach((project, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'project-dot';
+        dot.dataset.projectIndex = String(index);
+        dot.dataset.testid = `project-dot-${project.id}`;
+        dot.setAttribute('aria-label', getLocalizedValue(project.title));
+        dot.addEventListener('click', () => setActiveProject(index));
+        dots.appendChild(dot);
+    });
+
+    navigation.append(position, dots);
+    controls.append(previousButton, navigation, nextButton);
+    carousel.append(viewport, controls);
+    container.append(carousel, createProjectDirectory());
+
+    bindProjectCarouselEvents(carousel);
+    setActiveProject(Math.min(activeProjectIndex, projects.length - 1), { focus: false });
+
     if (typeof ScrollTrigger !== 'undefined') {
-        archive.addEventListener('toggle', () => ScrollTrigger.refresh());
         requestAnimationFrame(() => ScrollTrigger.refresh());
     }
 }
 
-function createPortfolioCard(project, featuredIndex = -1) {
-    const featured = featuredIndex >= 0;
-    const card = document.createElement('article');
-    card.className = 'portfolio-project';
-    card.dataset.testid = `project-${project.id}`;
-    if (featuredIndex === 0) card.classList.add('portfolio-project-lead');
-
-    const imageWrapper = document.createElement('div');
-    imageWrapper.className = 'project-image-wrapper';
-    if (project.imageType === 'logo') imageWrapper.classList.add('is-logo-tile');
-    const image = document.createElement('img');
-    image.className = 'project-image';
-    image.src = project.image;
-    image.alt = '';
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    imageWrapper.append(image);
-
-    const content = document.createElement('div');
-    content.className = 'project-content';
-
-    if (featured) {
-        const label = document.createElement('p');
-        label.className = 'project-featured-label';
-        label.textContent = getUiText(`projects.featuredLabels.${featuredIndex}`);
-        content.append(label);
-    }
+function createProjectDirectory() {
+    const directory = document.createElement('aside');
+    directory.className = 'projects-directory';
+    directory.setAttribute('aria-label', getUiText('projects.directoryTitle'));
 
     const header = document.createElement('div');
-    header.className = 'project-header';
-    const title = document.createElement('h4');
-    title.className = 'project-title';
-    title.textContent = getLocalizedValue(project.title);
-    header.append(title, createStatusBadge(project.status));
+    header.className = 'projects-directory-header';
 
-    const description = document.createElement('p');
-    description.className = 'project-description';
-    description.textContent = getLocalizedValue(project.description);
+    const kicker = document.createElement('span');
+    kicker.className = 'projects-directory-kicker';
+    kicker.textContent = getUiText('projects.directoryKicker');
 
-    const links = document.createElement('div');
-    links.className = 'project-links';
-    const details = createMoreButton(project.id);
-    details.setAttribute('aria-label', `${details.textContent} : ${title.textContent}`);
-    links.append(details);
-    if (project.demoUrl) links.append(createProjectAnchor(project.demoUrl, getUiText('projects.demo'), `demo-link-${project.id}`, true));
-    if (project.codeUrl && !project.hideCode) {
-        links.append(createProjectAnchor(project.codeUrl, getLocalizedValue(project.codeLabel) || getUiText('projects.viewCode'), `code-link-${project.id}`, false));
+    const title = document.createElement('h3');
+    title.textContent = getUiText('projects.directoryTitle');
+
+    const hint = document.createElement('p');
+    hint.textContent = getUiText('projects.directoryHint');
+
+    header.append(kicker, title, hint);
+
+    const list = document.createElement('div');
+    list.className = 'projects-directory-list';
+
+    projects.forEach((project, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'project-directory-item';
+        button.dataset.projectIndex = String(index);
+
+        const number = document.createElement('span');
+        number.className = 'project-directory-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+
+        const copy = document.createElement('span');
+        copy.className = 'project-directory-copy';
+
+        const projectTitle = document.createElement('strong');
+        projectTitle.textContent = getLocalizedValue(project.title);
+
+        const stack = document.createElement('small');
+        stack.textContent = project.technologies.slice(0, 2).join(' · ');
+
+        const state = document.createElement('span');
+        state.className = `project-directory-state ${project.status === 'live' ? 'is-live' : 'is-progress'}`;
+        state.setAttribute('aria-hidden', 'true');
+
+        copy.append(projectTitle, stack);
+        button.append(number, copy, state);
+        button.setAttribute('aria-label', getLocalizedValue(project.title));
+        button.addEventListener('click', () => setActiveProject(index));
+        list.appendChild(button);
+    });
+
+    directory.append(header, list);
+    return directory;
+}
+
+function createProjectNavButton(direction, label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `project-nav-btn is-${direction}`;
+    button.dataset.testid = `project-nav-${direction}`;
+    button.setAttribute('aria-label', direction === 'previous' ? getUiText('projects.previous') : getUiText('projects.next'));
+    button.textContent = label;
+    button.addEventListener('click', () => {
+        setActiveProject(direction === 'previous' ? activeProjectIndex - 1 : activeProjectIndex + 1);
+    });
+    return button;
+}
+
+function bindProjectCarouselEvents(container) {
+    container.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            setActiveProject(activeProjectIndex - 1);
+        }
+
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            setActiveProject(activeProjectIndex + 1);
+        }
+    });
+
+    container.addEventListener('touchstart', (event) => {
+        const touch = event.changedTouches[0];
+        projectTouchStartX = touch.clientX;
+        projectTouchStartY = touch.clientY;
+    }, { passive: true });
+
+    container.addEventListener('touchend', (event) => {
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - projectTouchStartX;
+        const deltaY = touch.clientY - projectTouchStartY;
+
+        if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            setActiveProject(deltaX > 0 ? activeProjectIndex - 1 : activeProjectIndex + 1);
+        }
+    }, { passive: true });
+}
+
+function setActiveProject(index, options = {}) {
+    const { focus = true } = options;
+    const total = projects.length;
+    if (!total) {
+        return;
     }
 
-    content.append(header, description, links);
-    card.append(imageWrapper, content);
-    return card;
+    activeProjectIndex = (index + total) % total;
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+        const cardIndex = Number(card.dataset.projectIndex);
+        let offset = cardIndex - activeProjectIndex;
+
+        if (offset > total / 2) {
+            offset -= total;
+        } else if (offset < -total / 2) {
+            offset += total;
+        }
+
+        const isVisible = Math.abs(offset) <= 2;
+        card.classList.toggle('is-active', offset === 0);
+        card.classList.toggle('is-prev', offset === -1);
+        card.classList.toggle('is-next', offset === 1);
+        card.classList.toggle('is-hidden-card', !isVisible);
+        card.style.setProperty('--project-offset', String(offset));
+        card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+    });
+
+    document.querySelectorAll('.project-dot').forEach((dot) => {
+        const isActive = Number(dot.dataset.projectIndex) === activeProjectIndex;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.project-directory-item').forEach((item) => {
+        const isActive = Number(item.dataset.projectIndex) === activeProjectIndex;
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-current', isActive ? 'true' : 'false');
+        if (isActive && !mobileViewportQuery.matches) {
+            item.scrollIntoView({ block: 'nearest' });
+        }
+    });
+
+    const activeProject = projects[activeProjectIndex];
+    const activeTitle = document.querySelector('.projects-carousel-active-title');
+    const counter = document.querySelector('.projects-carousel-counter');
+
+    if (activeTitle) {
+        activeTitle.textContent = getLocalizedValue(activeProject.title);
+    }
+
+    if (counter) {
+        counter.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+
+    if (focus) {
+        document.querySelector('.projects-carousel')?.focus({ preventScroll: true });
+    }
 }
 
 function createStatusBadge(status) {
@@ -1486,7 +1697,7 @@ function createMoreButton(projectId) {
     button.type = 'button';
     button.className = 'project-link-more';
     button.dataset.testid = `more-link-${projectId}`;
-    button.textContent = getUiText('projects.caseDetails');
+    button.textContent = getUiText('projects.more');
     button.addEventListener('click', () => window.showProjectModal(projectId));
     return button;
 }
@@ -1778,6 +1989,7 @@ function initScrollAnimations() {
     }
 
     gsap.registerPlugin(ScrollTrigger);
+    const isMobileViewport = window.matchMedia('(max-width: 768px)').matches;
 
     gsap.utils.toArray('.section-title').forEach((title) => {
         gsap.to(title, {
@@ -1823,7 +2035,29 @@ function initScrollAnimations() {
         });
     });
 
-
+    if (isMobileViewport) {
+        gsap.set('.projects-carousel', { opacity: 1, y: 0 });
+        document.querySelectorAll('.project-card').forEach((card) => card.classList.add('visible'));
+        setActiveProject(activeProjectIndex, { focus: false });
+    } else {
+        gsap.fromTo('.projects-carousel', {
+            opacity: 0,
+            y: 34
+        }, {
+            scrollTrigger: {
+                trigger: '.projects-carousel',
+                start: 'top 88%'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            onComplete: () => {
+                document.querySelectorAll('.project-card').forEach((card) => card.classList.add('visible'));
+                setActiveProject(activeProjectIndex, { focus: false });
+            }
+        });
+    }
 
     gsap.from('.hero-content > *', {
         opacity: 0,
@@ -1908,6 +2142,8 @@ function revealStaticContent() {
             element.style.opacity = '1';
             element.style.transform = 'none';
         });
+    document.querySelectorAll('.project-card').forEach((card) => card.classList.add('visible'));
+    setActiveProject(activeProjectIndex, { focus: false });
     document.body.dataset.animationsReady = 'true';
 }
 
