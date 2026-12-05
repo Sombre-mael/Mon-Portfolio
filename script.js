@@ -17,7 +17,7 @@ const skills = [
     { name: 'Supabase', color: '#3ECF8E', label: 'SB', group: 'backend' },
     { name: 'React Native', color: '#61DAFB', label: 'RN', group: 'mobile' },
     { name: 'VBA', color: '#217346', label: 'VB', group: 'mobile' },
-    { name: 'Codex / Ingénierie agentique', color: '#10A37F', label: 'CX', group: 'mobile' }
+    { name: 'Ingénierie assistée par l’IA', color: '#10A37F', label: 'IA', group: 'mobile' }
 ];
 
 const skillGroups = ['interfaces', 'backend', 'mobile'];
@@ -25,7 +25,7 @@ const skillGroups = ['interfaces', 'backend', 'mobile'];
 const uiContent = {
     fr: {
         metaTitle: 'Mael Kahilu - Développeur Produit & Agentique | Portfolio',
-        metaDescription: 'Portfolio de Mael Kahilu, développeur produit et agentique. Découvrez mes produits web et mobile, mes compétences full-stack et ma façon de travailler avec Codex.',
+        metaDescription: 'Portfolio de Mael Kahilu, développeur produit et agentique. Découvrez mes produits web et mobile, mes compétences full-stack et ma façon d’intégrer l’IA au développement.',
         accessibility: {
             skip: 'Aller au contenu principal'
         },
@@ -45,9 +45,9 @@ const uiContent = {
         },
         hero: {
             kicker: 'Développeur',
-            description: "Je transforme des besoins concrets en produits web et mobile fiables, en combinant vision produit, développement full-stack et ingénierie agentique avec Codex.",
+            description: "Je transforme des besoins concrets en produits web et mobile fiables, en combinant vision produit, développement full-stack et développement assisté par l’IA.",
             pill1: 'Disponible pour missions produit',
-            pill2: 'Workflows agentiques avec Codex',
+            pill2: 'Développement assisté par l’IA',
             pill3: 'Web, mobile et full-stack',
             ctaProjects: 'Explorer mes projets',
             ctaContact: 'Parler de mon projet',
@@ -59,7 +59,7 @@ const uiContent = {
             titleRest: 'de moi',
             subtitle: 'Développeur produit & agentique',
             text1: "Avec 4 ans d'expérience, je conçois des produits web et mobile de bout en bout, de l'expérience utilisateur aux données. J'allie développement full-stack, vision produit et compréhension des usages pour livrer des solutions utiles, fiables et prêtes à évoluer.",
-            text2: "J'utilise Codex comme partenaire d'ingénierie pour analyser, découper, générer, relire, tester et déboguer plus efficacement. Je garde la responsabilité des choix techniques et de la validation finale afin que l'IA accélère la qualité sans remplacer le jugement humain.",
+            text2: "J’utilise des assistants IA pour clarifier un problème, explorer des solutions et accélérer certaines tâches de développement. Je relis le code, je teste le résultat et je garde la main sur les choix techniques et la validation finale.",
             stats: {
                 experience: "Ans d'expérience",
                 projects: 'Projets réalisés',
@@ -123,11 +123,11 @@ const uiContent = {
             titlePrefix: 'Mes',
             titleAccent: 'projets',
             intro: 'Une sélection de produits web et mobile qui montre comment je transforme un besoin concret en expérience utile, architecture fiable et solution prête à évoluer.',
-            selection: 'Sélection de réalisations',
-            pagination: 'Navigation entre les projets',
-            directoryKicker: 'Index des réalisations',
-            directoryTitle: 'Parcourir les projets',
-            directoryHint: 'Sélectionnez un projet pour l’afficher.',
+            featuredTitle: 'Projets phares',
+            featuredLead: 'Trois produits que j’ai conçus autour de besoins concrets.',
+            featuredLabels: ['Gestion scolaire', 'Présences académiques', 'Identité numérique · NFC'],
+            otherTitle: 'Autres réalisations',
+            otherHint: 'Explorer les autres projets',
             status: {
                 live: 'En ligne',
                 progress: 'En cours',
@@ -135,11 +135,9 @@ const uiContent = {
             },
             demo: 'Démo',
             demoSoon: 'Démo bientôt disponible',
-            previous: 'Projet précédent',
-            next: 'Projet suivant',
             viewCode: 'Voir le code',
             githubProfile: 'Profil GitHub',
-            more: 'En savoir plus ->',
+            caseDetails: 'Voir le projet',
             modal: {
                 closeLabel: 'Fermer la fenêtre',
                 description: 'Description',
@@ -179,7 +177,7 @@ const uiContent = {
     },
     en: {
         metaTitle: 'Mael Kahilu - Product & Agentic Developer | Portfolio',
-        metaDescription: 'Portfolio of Mael Kahilu, product and agentic developer. Explore my web and mobile products, full-stack skills, and how I work with Codex.',
+        metaDescription: 'Portfolio of Mael Kahilu, product and agentic developer. Explore my web and mobile products, full-stack skills, and how I use AI in development.',
         accessibility: {
             skip: 'Skip to main content'
         },
@@ -199,9 +197,9 @@ const uiContent = {
         },
         hero: {
             kicker: 'Developer',
-            description: 'I turn concrete needs into reliable web and mobile products by combining product thinking, full-stack development, and agentic engineering with Codex.',
+            description: 'I turn concrete needs into reliable web and mobile products by combining product thinking, full-stack development, and AI-assisted development workflows.',
             pill1: 'Available for product work',
-            pill2: 'Agentic workflows with Codex',
+            pill2: 'AI-assisted development',
             pill3: 'Web, mobile, and full-stack',
             ctaProjects: 'Explore my work',
             ctaContact: 'Discuss my project',
@@ -213,7 +211,7 @@ const uiContent = {
             titleRest: 'me',
             subtitle: 'Product & agentic developer',
             text1: 'With 4 years of experience, I design web and mobile products end to end, from user experience to data. I combine full-stack development, product thinking, and a strong understanding of real-world usage to deliver useful, reliable solutions that are ready to evolve.',
-            text2: 'I use Codex as an engineering partner to analyze, break down, generate, review, test, and debug more efficiently. I remain accountable for technical decisions and final validation, so AI accelerates quality without replacing human judgment.',
+            text2: 'I use AI assistants to clarify problems, explore solutions, and speed up parts of development. I review the code, test the results, and remain responsible for technical decisions and final validation.',
             stats: {
                 experience: 'Years of experience',
                 projects: 'Completed projects',
@@ -277,11 +275,11 @@ const uiContent = {
             titlePrefix: 'My',
             titleAccent: 'projects',
             intro: 'A selection of web and mobile products showing how I turn concrete needs into useful experiences, reliable architecture, and solutions ready to evolve.',
-            selection: 'Selected work',
-            pagination: 'Project navigation',
-            directoryKicker: 'Project index',
-            directoryTitle: 'Browse the projects',
-            directoryHint: 'Select a project to bring it into view.',
+            featuredTitle: 'Featured projects',
+            featuredLead: 'Three products I designed to solve practical problems.',
+            featuredLabels: ['School management', 'Academic attendance', 'Digital identity · NFC'],
+            otherTitle: 'Other work',
+            otherHint: 'Browse more projects',
             status: {
                 live: 'Live',
                 progress: 'In progress',
@@ -289,11 +287,9 @@ const uiContent = {
             },
             demo: 'Demo',
             demoSoon: 'Demo coming soon',
-            previous: 'Previous project',
-            next: 'Next project',
             viewCode: 'View code',
             githubProfile: 'GitHub profile',
-            more: 'Learn more ->',
+            caseDetails: 'View project',
             modal: {
                 closeLabel: 'Close window',
                 description: 'Overview',
@@ -356,52 +352,6 @@ const projects = [
         },
         duration: { fr: '2026', en: '2026' },
         role: { fr: 'Concepteur produit & développeur', en: 'Product designer & developer' }
-    },
-    {
-        id: 18,
-        title: { fr: 'Novalea Academy', en: 'Novalea Academy' },
-        description: {
-            fr: 'Site de présentation d’un organisme de formation : parcours en tech, entrepreneuriat et langues, et offre de mentorat.',
-            en: 'Training academy website showcasing tracks in technology, entrepreneurship, and languages, along with mentoring options.'
-        },
-        technologies: ['Next.js', 'React', 'Motion', 'GSAP'],
-        image: 'assets/projects/novalea-academy.webp',
-        demoUrl: 'https://novalea-academy.netlify.app/',
-        codeUrl: 'https://github.com/Sombre-mael/Novalea-Academy',
-        status: 'live',
-        longDescription: {
-            fr: 'Présentation des trois pôles de formation, de l’approche pédagogique et du mentorat, avec une navigation animée et adaptée au mobile.',
-            en: 'Showcases the three training tracks, learning approach, and mentoring through animated, mobile-friendly navigation.'
-        },
-        challenges: {
-            fr: 'Présenter plusieurs parcours sans compliquer la navigation, malgré une mise en scène animée.',
-            en: 'Presenting several tracks without making navigation complicated, while retaining a rich animated presentation.'
-        },
-        duration: { fr: '2026', en: '2026' },
-        role: { fr: 'Développeur web', en: 'Web developer' }
-    },
-    {
-        id: 17,
-        title: { fr: 'Constellation : studio de devis', en: 'Constellation Quote Studio' },
-        description: {
-            fr: 'Application web installable pour créer, enregistrer et partager des devis professionnels, avec calcul automatique et export PDF.',
-            en: 'Installable web app for creating, saving, and sharing professional quotes, with automatic totals and PDF export.'
-        },
-        technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PWA'],
-        image: 'assets/projects/constellation-studio.webp',
-        demoUrl: '',
-        codeUrl: 'https://github.com/Sombre-mael/constellation-invoice',
-        status: 'code',
-        longDescription: {
-            fr: 'Éditeur avec aperçu A4 en direct, remises, taxes et acomptes. Les devis en USD, CDF ou EUR sont sauvegardés sur l’appareil, imprimables en PDF ou partageables par lien.',
-            en: 'Live A4 preview with discounts, taxes, and deposits. Quotes in USD, CDF, or EUR stay on the device and can be printed to PDF or shared by link.'
-        },
-        challenges: {
-            fr: 'Rendre la création de devis rapide sur téléphone sans sacrifier la lisibilité du document final.',
-            en: 'Making quotes quick to create on a phone without sacrificing the final document’s readability.'
-        },
-        duration: { fr: '2026', en: '2026' },
-        role: { fr: 'Développeur web', en: 'Web developer' }
     },
     {
         id: 15,
@@ -671,30 +621,6 @@ const projects = [
         role: { fr: 'Développeur frontend', en: 'Frontend developer' }
     },
     {
-        id: 9,
-        title: { fr: 'FJ Trust Multi Services', en: 'FJ Trust Multi Services' },
-        description: {
-            fr: "Site vitrine d'entreprise conçu pour présenter l'offre, rassurer les prospects et fournir une présence en ligne claire sur tous les écrans.",
-            en: 'Corporate website built to present services, reassure prospects, and provide a clear online presence across devices.'
-        },
-        technologies: ['HTML', 'CSS', 'JavaScript'],
-        image: 'https://media.istockphoto.com/id/899274526/fr/photo/antenne-de-coucher-de-soleil-de-grue.webp?a=1&b=1&s=612x612&w=0&k=20&c=QNHLQHEV7IQphuryVjDymqClMhIFDP_j8fPZ3yTBbx8=',
-        demoUrl: 'https://multisarl.com',
-        codeUrl: 'https://github.com/Sombre-mael?tab=repositories',
-        codeLabel: { fr: 'Profil GitHub', en: 'GitHub profile' },
-        status: 'live',
-        longDescription: {
-            fr: "Site vitrine moderne conçu pour renforcer la présence en ligne de l'entreprise.\n- Design responsive\n- Mise en avant des services\n- Formulaires de contact\n- Pages légères et rapides à charger\n- Structure pensée pour la clarté",
-            en: 'Modern showcase website designed to strengthen the company’s online presence.\n- Responsive design\n- Clear service presentation\n- Contact forms\n- Lightweight and fast-loading pages\n- Structure built for clarity'
-        },
-        challenges: {
-            fr: "Créer une présence en ligne crédible avec un design sobre, lisible et performant sur mobile.",
-            en: 'Creating a credible online presence with a sober, readable design that still performs well on mobile.'
-        },
-        duration: { fr: '1 semaine', en: '1 week' },
-        role: { fr: 'Développeur frontend', en: 'Frontend developer' }
-    },
-    {
         id: 10,
         title: { fr: 'Menu City', en: 'Menu City' },
         description: {
@@ -787,9 +713,6 @@ let targetY = 0;
 let mouseX = 0;
 let mouseY = 0;
 let currentOpenProjectId = null;
-let activeProjectIndex = 0;
-let projectTouchStartX = 0;
-let projectTouchStartY = 0;
 let animationFrameId = null;
 let lastFocusedElement = null;
 
@@ -1418,313 +1341,109 @@ function resetSkill3D(index) {
     mesh.material.opacity = 0.72;
 }
 
+// Deliberate editorial order, independent of the project catalogue.
+const featuredProjectIds = [14, 13, 15];
+
 function initProjects() {
-    let container = document.getElementById('projects-container');
-    if (!container) {
-        return;
-    }
+    const container = document.getElementById('projects-container');
+    if (!container) return;
 
-    const freshContainer = container.cloneNode(false);
-    container.replaceWith(freshContainer);
-    container = freshContainer;
+    const featured = featuredProjectIds.map(id => projects.find(project => project.id === id)).filter(Boolean);
+    const others = projects.filter(project => !featuredProjectIds.includes(project.id));
+    const wasOpen = container.querySelector('.project-archive')?.open ?? false;
 
-    container.replaceChildren();
-    container.className = 'projects-showcase';
+    const heading = document.createElement('h3');
+    heading.className = 'project-featured-heading';
+    heading.textContent = getUiText('projects.featuredTitle');
 
-    const carousel = document.createElement('div');
-    carousel.className = 'projects-carousel';
-    carousel.tabIndex = 0;
-    carousel.setAttribute('role', 'region');
-    carousel.setAttribute('aria-label', getUiText('projects.titleAccent'));
+    const lead = document.createElement('p');
+    lead.className = 'project-featured-lead';
+    lead.textContent = getUiText('projects.featuredLead');
 
-    const viewport = document.createElement('div');
-    viewport.className = 'projects-carousel-viewport';
-    viewport.dataset.testid = 'projects-carousel-viewport';
+    const highlights = document.createElement('div');
+    highlights.className = 'project-highlights';
+    highlights.append(...featured.map((project, index) => createPortfolioCard(project, index)));
 
-    projects.forEach((project, index) => {
-        const card = document.createElement('article');
-        card.className = 'project-card';
-        card.dataset.testid = `project-${project.id}`;
-        card.dataset.projectIndex = String(index);
+    const archive = document.createElement('details');
+    archive.className = 'project-archive';
+    archive.open = wasOpen;
 
-        const imageWrapper = document.createElement('div');
-        imageWrapper.className = 'project-image-wrapper';
-        if (project.imageType === 'logo') {
-            imageWrapper.classList.add('is-logo-tile');
-        }
+    const summary = document.createElement('summary');
+    const title = document.createElement('span');
+    title.className = 'project-archive-title';
+    title.textContent = getUiText('projects.otherTitle');
+    const count = document.createElement('span');
+    count.className = 'project-archive-count';
+    count.textContent = String(others.length);
+    const hint = document.createElement('span');
+    hint.className = 'project-archive-hint';
+    hint.textContent = getUiText('projects.otherHint');
+    summary.append(title, count, hint);
 
-        const image = document.createElement('img');
-        image.className = 'project-image';
-        image.src = project.image;
-        image.alt = getLocalizedValue(project.title);
-        image.loading = index === 0 ? 'eager' : 'lazy';
+    const grid = document.createElement('div');
+    grid.className = 'project-archive-grid';
+    grid.append(...others.map(project => createPortfolioCard(project)));
+    archive.append(summary, grid);
 
-        const overlay = document.createElement('div');
-        overlay.className = 'project-overlay';
-
-        const imageIndex = document.createElement('span');
-        imageIndex.className = 'project-image-index';
-        imageIndex.textContent = `${String(index + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
-
-        imageWrapper.append(image, overlay, imageIndex);
-
-        const content = document.createElement('div');
-        content.className = 'project-content';
-
-        const header = document.createElement('div');
-        header.className = 'project-header';
-
-        const titleGroup = document.createElement('div');
-        titleGroup.className = 'project-title-group';
-
-        const title = document.createElement('h3');
-        title.className = 'project-title';
-        title.textContent = getLocalizedValue(project.title);
-
-        titleGroup.appendChild(title);
-
-        header.append(titleGroup, createStatusBadge(project.status));
-
-        const description = document.createElement('p');
-        description.className = 'project-description';
-        description.textContent = getLocalizedValue(project.description);
-
-        const techList = document.createElement('div');
-        techList.className = 'project-tech';
-        project.technologies.forEach((tech) => techList.appendChild(createTechTag(tech)));
-
-        const links = document.createElement('div');
-        links.className = 'project-links';
-        if (project.status !== 'code') {
-            links.appendChild(createProjectAnchor(project.demoUrl, getUiText('projects.demo'), `demo-link-${project.id}`, true));
-        }
-
-        if (!project.hideCode) {
-            links.appendChild(createProjectAnchor(project.codeUrl, getLocalizedValue(project.codeLabel) || getUiText('projects.viewCode'), `code-link-${project.id}`, false));
-        }
-
-        links.appendChild(createMoreButton(project.id));
-
-        content.append(header, description, techList, links);
-        card.append(imageWrapper, content);
-
-        card.classList.add('visible');
-
-        viewport.appendChild(card);
-    });
-
-    const controls = document.createElement('div');
-    controls.className = 'projects-carousel-controls';
-
-    const previousButton = createProjectNavButton('previous', '‹');
-    const nextButton = createProjectNavButton('next', '›');
-    const navigation = document.createElement('div');
-    navigation.className = 'projects-carousel-navigation';
-
-    const position = document.createElement('div');
-    position.className = 'projects-carousel-position';
-    position.setAttribute('aria-live', 'polite');
-
-    const positionLabel = document.createElement('span');
-    positionLabel.className = 'projects-carousel-label';
-    positionLabel.textContent = getUiText('projects.selection');
-
-    const activeTitle = document.createElement('strong');
-    activeTitle.className = 'projects-carousel-active-title';
-
-    const counter = document.createElement('span');
-    counter.className = 'projects-carousel-counter';
-
-    position.append(positionLabel, activeTitle, counter);
-
-    const dots = document.createElement('div');
-    dots.className = 'projects-carousel-dots';
-    dots.dataset.testid = 'projects-carousel-dots';
-    dots.setAttribute('role', 'group');
-    dots.setAttribute('aria-label', getUiText('projects.pagination'));
-
-    projects.forEach((project, index) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'project-dot';
-        dot.dataset.projectIndex = String(index);
-        dot.dataset.testid = `project-dot-${project.id}`;
-        dot.setAttribute('aria-label', getLocalizedValue(project.title));
-        dot.addEventListener('click', () => setActiveProject(index));
-        dots.appendChild(dot);
-    });
-
-    navigation.append(position, dots);
-    controls.append(previousButton, navigation, nextButton);
-    carousel.append(viewport, controls);
-    container.append(carousel, createProjectDirectory());
-
-    bindProjectCarouselEvents(carousel);
-    setActiveProject(Math.min(activeProjectIndex, projects.length - 1), { focus: false });
-
+    container.replaceChildren(heading, lead, highlights, archive);
     if (typeof ScrollTrigger !== 'undefined') {
+        archive.addEventListener('toggle', () => ScrollTrigger.refresh());
         requestAnimationFrame(() => ScrollTrigger.refresh());
     }
 }
 
-function createProjectDirectory() {
-    const directory = document.createElement('aside');
-    directory.className = 'projects-directory';
-    directory.setAttribute('aria-label', getUiText('projects.directoryTitle'));
+function createPortfolioCard(project, featuredIndex = -1) {
+    const featured = featuredIndex >= 0;
+    const card = document.createElement('article');
+    card.className = 'portfolio-project';
+    card.dataset.testid = `project-${project.id}`;
+    if (featuredIndex === 0) card.classList.add('portfolio-project-lead');
+
+    const imageWrapper = document.createElement('div');
+    imageWrapper.className = 'project-image-wrapper';
+    if (project.imageType === 'logo') imageWrapper.classList.add('is-logo-tile');
+    const image = document.createElement('img');
+    image.className = 'project-image';
+    image.src = project.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    imageWrapper.append(image);
+
+    const content = document.createElement('div');
+    content.className = 'project-content';
+
+    if (featured) {
+        const label = document.createElement('p');
+        label.className = 'project-featured-label';
+        label.textContent = getUiText(`projects.featuredLabels.${featuredIndex}`);
+        content.append(label);
+    }
 
     const header = document.createElement('div');
-    header.className = 'projects-directory-header';
+    header.className = 'project-header';
+    const title = document.createElement('h4');
+    title.className = 'project-title';
+    title.textContent = getLocalizedValue(project.title);
+    header.append(title, createStatusBadge(project.status));
 
-    const kicker = document.createElement('span');
-    kicker.className = 'projects-directory-kicker';
-    kicker.textContent = getUiText('projects.directoryKicker');
+    const description = document.createElement('p');
+    description.className = 'project-description';
+    description.textContent = getLocalizedValue(project.description);
 
-    const title = document.createElement('h3');
-    title.textContent = getUiText('projects.directoryTitle');
-
-    const hint = document.createElement('p');
-    hint.textContent = getUiText('projects.directoryHint');
-
-    header.append(kicker, title, hint);
-
-    const list = document.createElement('div');
-    list.className = 'projects-directory-list';
-
-    projects.forEach((project, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'project-directory-item';
-        button.dataset.projectIndex = String(index);
-
-        const number = document.createElement('span');
-        number.className = 'project-directory-number';
-        number.textContent = String(index + 1).padStart(2, '0');
-
-        const copy = document.createElement('span');
-        copy.className = 'project-directory-copy';
-
-        const projectTitle = document.createElement('strong');
-        projectTitle.textContent = getLocalizedValue(project.title);
-
-        const stack = document.createElement('small');
-        stack.textContent = project.technologies.slice(0, 2).join(' · ');
-
-        const state = document.createElement('span');
-        state.className = `project-directory-state ${project.status === 'live' ? 'is-live' : 'is-progress'}`;
-        state.setAttribute('aria-hidden', 'true');
-
-        copy.append(projectTitle, stack);
-        button.append(number, copy, state);
-        button.setAttribute('aria-label', getLocalizedValue(project.title));
-        button.addEventListener('click', () => setActiveProject(index));
-        list.appendChild(button);
-    });
-
-    directory.append(header, list);
-    return directory;
-}
-
-function createProjectNavButton(direction, label) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = `project-nav-btn is-${direction}`;
-    button.dataset.testid = `project-nav-${direction}`;
-    button.setAttribute('aria-label', direction === 'previous' ? getUiText('projects.previous') : getUiText('projects.next'));
-    button.textContent = label;
-    button.addEventListener('click', () => {
-        setActiveProject(direction === 'previous' ? activeProjectIndex - 1 : activeProjectIndex + 1);
-    });
-    return button;
-}
-
-function bindProjectCarouselEvents(container) {
-    container.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            setActiveProject(activeProjectIndex - 1);
-        }
-
-        if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            setActiveProject(activeProjectIndex + 1);
-        }
-    });
-
-    container.addEventListener('touchstart', (event) => {
-        const touch = event.changedTouches[0];
-        projectTouchStartX = touch.clientX;
-        projectTouchStartY = touch.clientY;
-    }, { passive: true });
-
-    container.addEventListener('touchend', (event) => {
-        const touch = event.changedTouches[0];
-        const deltaX = touch.clientX - projectTouchStartX;
-        const deltaY = touch.clientY - projectTouchStartY;
-
-        if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
-            setActiveProject(deltaX > 0 ? activeProjectIndex - 1 : activeProjectIndex + 1);
-        }
-    }, { passive: true });
-}
-
-function setActiveProject(index, options = {}) {
-    const { focus = true } = options;
-    const total = projects.length;
-    if (!total) {
-        return;
+    const links = document.createElement('div');
+    links.className = 'project-links';
+    const details = createMoreButton(project.id);
+    details.setAttribute('aria-label', `${details.textContent} : ${title.textContent}`);
+    links.append(details);
+    if (project.demoUrl) links.append(createProjectAnchor(project.demoUrl, getUiText('projects.demo'), `demo-link-${project.id}`, true));
+    if (project.codeUrl && !project.hideCode) {
+        links.append(createProjectAnchor(project.codeUrl, getLocalizedValue(project.codeLabel) || getUiText('projects.viewCode'), `code-link-${project.id}`, false));
     }
 
-    activeProjectIndex = (index + total) % total;
-
-    document.querySelectorAll('.project-card').forEach((card) => {
-        const cardIndex = Number(card.dataset.projectIndex);
-        let offset = cardIndex - activeProjectIndex;
-
-        if (offset > total / 2) {
-            offset -= total;
-        } else if (offset < -total / 2) {
-            offset += total;
-        }
-
-        const isVisible = Math.abs(offset) <= 2;
-        card.classList.toggle('is-active', offset === 0);
-        card.classList.toggle('is-prev', offset === -1);
-        card.classList.toggle('is-next', offset === 1);
-        card.classList.toggle('is-hidden-card', !isVisible);
-        card.style.setProperty('--project-offset', String(offset));
-        card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
-    });
-
-    document.querySelectorAll('.project-dot').forEach((dot) => {
-        const isActive = Number(dot.dataset.projectIndex) === activeProjectIndex;
-        dot.classList.toggle('active', isActive);
-        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
-    });
-
-    document.querySelectorAll('.project-directory-item').forEach((item) => {
-        const isActive = Number(item.dataset.projectIndex) === activeProjectIndex;
-        item.classList.toggle('active', isActive);
-        item.setAttribute('aria-current', isActive ? 'true' : 'false');
-        if (isActive && !mobileViewportQuery.matches) {
-            item.scrollIntoView({ block: 'nearest' });
-        }
-    });
-
-    const activeProject = projects[activeProjectIndex];
-    const activeTitle = document.querySelector('.projects-carousel-active-title');
-    const counter = document.querySelector('.projects-carousel-counter');
-
-    if (activeTitle) {
-        activeTitle.textContent = getLocalizedValue(activeProject.title);
-    }
-
-    if (counter) {
-        counter.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-    }
-
-    if (focus) {
-        document.querySelector('.projects-carousel')?.focus({ preventScroll: true });
-    }
+    content.append(header, description, links);
+    card.append(imageWrapper, content);
+    return card;
 }
 
 function createStatusBadge(status) {
@@ -1767,7 +1486,7 @@ function createMoreButton(projectId) {
     button.type = 'button';
     button.className = 'project-link-more';
     button.dataset.testid = `more-link-${projectId}`;
-    button.textContent = getUiText('projects.more');
+    button.textContent = getUiText('projects.caseDetails');
     button.addEventListener('click', () => window.showProjectModal(projectId));
     return button;
 }
@@ -2059,7 +1778,6 @@ function initScrollAnimations() {
     }
 
     gsap.registerPlugin(ScrollTrigger);
-    const isMobileViewport = window.matchMedia('(max-width: 768px)').matches;
 
     gsap.utils.toArray('.section-title').forEach((title) => {
         gsap.to(title, {
@@ -2105,29 +1823,7 @@ function initScrollAnimations() {
         });
     });
 
-    if (isMobileViewport) {
-        gsap.set('.projects-carousel', { opacity: 1, y: 0 });
-        document.querySelectorAll('.project-card').forEach((card) => card.classList.add('visible'));
-        setActiveProject(activeProjectIndex, { focus: false });
-    } else {
-        gsap.fromTo('.projects-carousel', {
-            opacity: 0,
-            y: 34
-        }, {
-            scrollTrigger: {
-                trigger: '.projects-carousel',
-                start: 'top 88%'
-            },
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            ease: 'power2.out',
-            onComplete: () => {
-                document.querySelectorAll('.project-card').forEach((card) => card.classList.add('visible'));
-                setActiveProject(activeProjectIndex, { focus: false });
-            }
-        });
-    }
+
 
     gsap.from('.hero-content > *', {
         opacity: 0,
@@ -2212,8 +1908,6 @@ function revealStaticContent() {
             element.style.opacity = '1';
             element.style.transform = 'none';
         });
-    document.querySelectorAll('.project-card').forEach((card) => card.classList.add('visible'));
-    setActiveProject(activeProjectIndex, { focus: false });
     document.body.dataset.animationsReady = 'true';
 }
 

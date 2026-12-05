@@ -2955,3 +2955,181 @@ body {
         transform: none;
     }
 }
+
+/* Project portfolio: editorial highlights, then the complete catalogue. */
+.project-featured-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.55rem, 3vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.project-featured-lead {
+    color: var(--text-secondary);
+    margin: 0.45rem 0 1.25rem;
+}
+
+.project-highlights,
+.project-archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.85rem, 2vw, 1.5rem);
+}
+
+.portfolio-project {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px 24px 8px 8px;
+    background: #0b111c;
+}
+
+.project-highlights .portfolio-project {
+    border-color: rgba(96, 165, 250, .42);
+}
+
+.portfolio-project .project-image-wrapper {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background-color: #111b2b;
+}
+
+.portfolio-project .project-image {
+    display: block;
+    object-position: center top;
+}
+
+.portfolio-project .is-logo-tile .project-image {
+    object-position: center;
+}
+
+.portfolio-project .project-content {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.6rem);
+}
+
+.portfolio-project .project-header {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .4rem 1rem;
+}
+
+.portfolio-project .project-title {
+    font-size: clamp(1.12rem, 2vw, 1.45rem);
+    margin: 0;
+}
+
+.project-featured-label {
+    font-size: .78rem;
+    color: var(--accent);
+    margin: 0 0 .6rem;
+    font-weight: 650;
+    letter-spacing: .055em;
+}
+
+.portfolio-project-lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.portfolio-project-lead .project-image-wrapper {
+    aspect-ratio: auto;
+    min-height: 15.5rem;
+}
+
+.portfolio-project-lead .project-image {
+    position: absolute;
+    inset: 0;
+}
+
+.portfolio-project-lead .project-content {
+    justify-content: center;
+    padding: clamp(1.15rem, 3vw, 2.5rem);
+}
+
+.portfolio-project-lead .project-title {
+    font-size: clamp(1.65rem, 4vw, 2.9rem);
+}
+
+.portfolio-project .project-links {
+    margin-top: auto;
+}
+
+.portfolio-project .project-link-more {
+    padding: .55rem .8rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    white-space: normal;
+}
+
+.project-highlights .project-link-more {
+    background: #142840;
+    border-color: rgba(96, 165, 250, .42);
+}
+
+.projects-portfolio :is(summary, a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.project-archive {
+    margin-top: clamp(1.4rem, 4vw, 3rem);
+    border-top: 1px solid var(--glass-border);
+}
+
+.project-archive summary {
+    padding: 1rem .35rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.project-archive summary::marker { color: var(--accent); }
+
+.project-archive-title {
+    margin-inline: .45rem .6rem;
+    font-weight: 700;
+}
+
+.project-archive-count {
+    display: inline-block;
+    color: var(--accent);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    padding: .05rem .5rem;
+    font-size: .8rem;
+}
+
+.project-archive-hint {
+    color: var(--text-secondary);
+    display: block;
+    margin-inline-start: 1.65rem;
+    margin-top: .2rem;
+    font-size: .88rem;
+}
+
+.project-archive[open] .project-archive-hint { display: none; }
+
+.project-archive-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: .45rem;
+}
+
+.project-archive-grid .project-image-wrapper { aspect-ratio: 2 / 1; }
+
+@media (max-width: 900px) {
+    .project-archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+    .project-highlights,
+    .portfolio-project-lead,
+    .project-archive-grid { grid-template-columns: minmax(0, 1fr); }
+
+    .portfolio-project-lead .project-image-wrapper {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+}
