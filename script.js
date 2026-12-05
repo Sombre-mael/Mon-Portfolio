@@ -50,7 +50,7 @@ const uiContent = {
             pill2: 'Workflows agentiques avec Codex',
             pill3: 'Web, mobile et full-stack',
             ctaProjects: 'Explorer mes projets',
-            ctaContact: 'Lancer une discussion',
+            ctaContact: 'Parler de mon projet',
             scroll: 'Faire défiler pour explorer',
             rotatingWords: ['Produit', 'Agentique', 'Full-stack', 'Mobile']
         },
@@ -126,11 +126,12 @@ const uiContent = {
             selection: 'Sélection de réalisations',
             pagination: 'Navigation entre les projets',
             directoryKicker: 'Index des réalisations',
-            directoryTitle: 'Parcourir les 15 projets',
+            directoryTitle: 'Parcourir les projets',
             directoryHint: 'Sélectionnez un projet pour l’afficher.',
             status: {
                 live: 'En ligne',
-                progress: 'En cours'
+                progress: 'En cours',
+                code: 'Code disponible'
             },
             demo: 'Démo',
             demoSoon: 'Démo bientôt disponible',
@@ -203,7 +204,7 @@ const uiContent = {
             pill2: 'Agentic workflows with Codex',
             pill3: 'Web, mobile, and full-stack',
             ctaProjects: 'Explore my work',
-            ctaContact: 'Start a conversation',
+            ctaContact: 'Discuss my project',
             scroll: 'Scroll to explore',
             rotatingWords: ['Product', 'Agentic', 'Full-stack', 'Mobile']
         },
@@ -279,11 +280,12 @@ const uiContent = {
             selection: 'Selected work',
             pagination: 'Project navigation',
             directoryKicker: 'Project index',
-            directoryTitle: 'Browse all 15 projects',
+            directoryTitle: 'Browse the projects',
             directoryHint: 'Select a project to bring it into view.',
             status: {
                 live: 'Live',
-                progress: 'In progress'
+                progress: 'In progress',
+                code: 'Source available'
             },
             demo: 'Demo',
             demoSoon: 'Demo coming soon',
@@ -332,6 +334,75 @@ const uiContent = {
 };
 
 const projects = [
+    {
+        id: 16,
+        title: { fr: 'Study Quest', en: 'Study Quest' },
+        description: {
+            fr: 'Application web installable qui transforme des objectifs et des révisions en quêtes, avec cartes à créer, épreuves et un personnage qui évolue.',
+            en: 'Installable web app that turns personal goals and study sessions into quests, with custom cards, trials, and an evolving character.'
+        },
+        technologies: ['React', 'TypeScript', 'Vite', 'PWA'],
+        image: 'assets/projects/study-quest.jpg',
+        demoUrl: 'https://study-quest-bay.vercel.app/',
+        codeUrl: 'https://github.com/Sombre-mael/study-quest',
+        status: 'live',
+        longDescription: {
+            fr: 'Un objectif devient une quête à travers cinq domaines de vie. L’application combine cartes de révision, épreuves et planification des séances. Elle fonctionne hors ligne, sans compte, et permet d’exporter sa progression.',
+            en: 'A goal becomes a quest across five life domains. The app combines study cards, trials, and session planning. It works offline, requires no account, and lets users export their progress.'
+        },
+        challenges: {
+            fr: 'Rendre la progression concrète sans en faire une simple liste de tâches, tout en gardant les données sur l’appareil.',
+            en: 'Making progress tangible without turning it into another to-do list, while keeping data on the device.'
+        },
+        duration: { fr: '2026', en: '2026' },
+        role: { fr: 'Concepteur produit & développeur', en: 'Product designer & developer' }
+    },
+    {
+        id: 18,
+        title: { fr: 'Novalea Academy', en: 'Novalea Academy' },
+        description: {
+            fr: 'Site de présentation d’un organisme de formation : parcours en tech, entrepreneuriat et langues, et offre de mentorat.',
+            en: 'Training academy website showcasing tracks in technology, entrepreneurship, and languages, along with mentoring options.'
+        },
+        technologies: ['Next.js', 'React', 'Motion', 'GSAP'],
+        image: 'assets/projects/novalea-academy.webp',
+        demoUrl: 'https://novalea-academy.netlify.app/',
+        codeUrl: 'https://github.com/Sombre-mael/Novalea-Academy',
+        status: 'live',
+        longDescription: {
+            fr: 'Présentation des trois pôles de formation, de l’approche pédagogique et du mentorat, avec une navigation animée et adaptée au mobile.',
+            en: 'Showcases the three training tracks, learning approach, and mentoring through animated, mobile-friendly navigation.'
+        },
+        challenges: {
+            fr: 'Présenter plusieurs parcours sans compliquer la navigation, malgré une mise en scène animée.',
+            en: 'Presenting several tracks without making navigation complicated, while retaining a rich animated presentation.'
+        },
+        duration: { fr: '2026', en: '2026' },
+        role: { fr: 'Développeur web', en: 'Web developer' }
+    },
+    {
+        id: 17,
+        title: { fr: 'Constellation : studio de devis', en: 'Constellation Quote Studio' },
+        description: {
+            fr: 'Application web installable pour créer, enregistrer et partager des devis professionnels, avec calcul automatique et export PDF.',
+            en: 'Installable web app for creating, saving, and sharing professional quotes, with automatic totals and PDF export.'
+        },
+        technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PWA'],
+        image: 'assets/projects/constellation-studio.webp',
+        demoUrl: '',
+        codeUrl: 'https://github.com/Sombre-mael/constellation-invoice',
+        status: 'code',
+        longDescription: {
+            fr: 'Éditeur avec aperçu A4 en direct, remises, taxes et acomptes. Les devis en USD, CDF ou EUR sont sauvegardés sur l’appareil, imprimables en PDF ou partageables par lien.',
+            en: 'Live A4 preview with discounts, taxes, and deposits. Quotes in USD, CDF, or EUR stay on the device and can be printed to PDF or shared by link.'
+        },
+        challenges: {
+            fr: 'Rendre la création de devis rapide sur téléphone sans sacrifier la lisibilité du document final.',
+            en: 'Making quotes quick to create on a phone without sacrificing the final document’s readability.'
+        },
+        duration: { fr: '2026', en: '2026' },
+        role: { fr: 'Développeur web', en: 'Web developer' }
+    },
     {
         id: 15,
         title: { fr: 'Identity Pro', en: 'Identity Pro' },
@@ -726,10 +797,17 @@ const sectionIds = ['hero', 'about', 'collaboration', 'skills', 'projects', 'con
 
 document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.classList.toggle('reduced-motion', reducedMotionQuery.matches);
-    initThreeJS();
     initLanguage();
     initNavigation();
     initProgressDots();
+    // The background is optional; an unavailable WebGL context must not block the portfolio.
+    try {
+        initThreeJS();
+    } catch (error) {
+        renderer = null;
+        document.getElementById('space-canvas')?.setAttribute('hidden', '');
+        console.warn('3D background unavailable; continuing without WebGL.', error);
+    }
     initScrollAnimations();
     initContactForm();
     updateActiveSection();
@@ -737,20 +815,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const initialSection = window.location.hash.slice(1);
     if (sectionIds.includes(initialSection)) {
-        window.setTimeout(() => {
+        window.requestAnimationFrame(() => {
             const section = document.getElementById(initialSection);
             if (section) {
                 window.scrollTo({ top: section.offsetTop - 72, behavior: 'auto' });
             }
-        }, 1350);
+        });
     }
-
-    window.setTimeout(() => {
-        const loader = document.getElementById('loader');
-        if (loader) {
-            loader.classList.add('hidden');
-        }
-    }, 1200);
 });
 
 function initThreeJS() {
@@ -1424,7 +1495,9 @@ function initProjects() {
 
         const links = document.createElement('div');
         links.className = 'project-links';
-        links.appendChild(createProjectAnchor(project.demoUrl, getUiText('projects.demo'), `demo-link-${project.id}`, true));
+        if (project.status !== 'code') {
+            links.appendChild(createProjectAnchor(project.demoUrl, getUiText('projects.demo'), `demo-link-${project.id}`, true));
+        }
 
         if (!project.hideCode) {
             links.appendChild(createProjectAnchor(project.codeUrl, getLocalizedValue(project.codeLabel) || getUiText('projects.viewCode'), `code-link-${project.id}`, false));
@@ -1784,7 +1857,9 @@ window.showProjectModal = function showProjectModal(projectId) {
 
     const buttons = document.createElement('div');
     buttons.className = 'modal-buttons';
-    buttons.appendChild(createModalButton(project.demoUrl, getUiText('projects.modal.viewDemo'), 'modal-demo-btn', 'modal-btn modal-btn-primary'));
+    if (project.status !== 'code') {
+        buttons.appendChild(createModalButton(project.demoUrl, getUiText('projects.modal.viewDemo'), 'modal-demo-btn', 'modal-btn modal-btn-primary'));
+    }
 
     if (!project.hideCode) {
         buttons.appendChild(createModalButton(project.codeUrl, getLocalizedValue(project.codeLabel) || getUiText('projects.viewCode'), 'modal-code-btn', 'modal-btn modal-btn-secondary'));

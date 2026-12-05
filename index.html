@@ -38,7 +38,7 @@
     <canvas id="space-canvas" data-testid="space-canvas"></canvas>
     <div id="warp-overlay" class="warp-overlay" data-testid="warp-overlay"></div>
 
-    <div id="loader" class="loader" data-testid="loader">
+    <div id="loader" class="loader hidden" aria-hidden="true" data-testid="loader">
         <div class="loader-content">
             <div class="loader-ring"></div>
             <p class="loader-text" data-i18n="loader.text">Exploration de l'univers...</p>
@@ -114,7 +114,7 @@
                         </svg>
                     </button>
                     <button onclick="scrollToSection('contact')" class="btn-secondary" data-testid="btn-contact">
-                        <span data-i18n="hero.ctaContact">Lancer une discussion</span>
+                        <span data-i18n="hero.ctaContact">Parler de mon projet</span>
                     </button>
                 </div>
 
@@ -156,7 +156,7 @@
                                     <span class="stat-label" data-i18n="about.stats.experience">Ans d'expérience</span>
                                 </div>
                                 <div class="stat-item" data-testid="stat-projects">
-                                    <span class="stat-number">15+</span>
+                                    <span class="stat-number">20+</span>
                                     <span class="stat-label" data-i18n="about.stats.projects">Projets réalisés</span>
                                 </div>
                                 <div class="stat-item" data-testid="stat-tech">
@@ -271,7 +271,7 @@
                                 </div>
                                 <div class="contact-details">
                                     <h4 data-i18n="contact.emailTitle">Email</h4>
-                                    <p>sombremael@gmail.com</p>
+                                    <p><a href="mailto:sombremael@gmail.com">sombremael@gmail.com</a></p>
                                 </div>
                             </div>
 
@@ -367,18 +367,5 @@
     </div>
 
     <script defer src="script.js"></script>
-    <!--Start of Tawk.to Script-->
-    <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        (function () {
-            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/6abe25290ee9813445fe6734/1k3rc2au2';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script>
-    <!--End of Tawk.to Script-->
 </body>
 </html>
