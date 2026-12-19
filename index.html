@@ -32,6 +32,23 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
     <link rel="stylesheet" href="style.css?v=portfolio-copy-1">
+
+    <style>
+        #project-guide [hidden], #guide-message-fields[hidden], #project-guide[hidden] { display: none !important; }
+        #project-guide { margin-bottom: 1.25rem; }
+        #project-guide p, #project-guide h3 { margin: 0; }
+        #project-guide .guide-step { margin: .8rem 0 .3rem; color: #bac7e1; font-size: .82rem; }
+        #project-guide h3 { color: #f3f7ff; font-size: clamp(1.15rem, 3vw, 1.45rem); overflow-wrap: anywhere; }
+        .guide-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin-top: .75rem; }
+        .guide-progress span { height: 4px; border-radius: 3px; background: #59657d; }
+        .guide-progress span.is-current { background: #72b7ff; }
+        #guide-options:not(:empty) { display: grid; gap: .5rem; margin-top: 1rem; }
+        .guide-choice { color: #f3f7ff; background: #17243c; border: 1px solid #4e6488; border-radius: .7rem; padding: .65rem .8rem; font: inherit; text-align: start; cursor: pointer; min-height: 44px; }
+        .guide-choice:hover { background: #253d65; }
+        .guide-actions { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: .5rem; }
+        .guide-link { background: none; border: 0; color: #afceff; min-height: 44px; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
+        #project-guide :focus-visible { outline: 2px solid #a9d4ff; outline-offset: 3px; }
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Aller au contenu principal</a>
@@ -283,6 +300,7 @@
                                     <h4 data-i18n="contact.socialTitle">Réseaux sociaux</h4>
                                     <p class="contact-social-copy" data-i18n="contact.socialCopy">Tu peux aussi me contacter ou suivre mon travail via mes profils.</p>
                                     <div class="social-links">
+                                        <a href="https://wa.me/243855439323" class="social-link" target="_blank" rel="noopener noreferrer" data-testid="whatsapp-link">WhatsApp</a>
                                         <a href="https://github.com/Sombre-mael" target="_blank" rel="noopener noreferrer" class="social-link" data-testid="github-link">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                                 <path d="M12 .5C5.65.5.5 5.65.5 12A11.5 11.5 0 008.36 22.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.31-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.17 1.75 1.17 1.02 1.74 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.52-2.56-.29-5.25-1.27-5.25-5.67 0-1.25.45-2.27 1.17-3.08-.12-.29-.51-1.47.11-3.06 0 0 .96-.3 3.15 1.18a10.96 10.96 0 015.74 0c2.19-1.48 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.73.81 1.17 1.83 1.17 3.08 0 4.41-2.69 5.37-5.26 5.65.41.35.78 1.03.78 2.08v3.09c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
@@ -319,6 +337,20 @@
 
                     <div class="contact-form-wrapper" data-testid="contact-form-wrapper">
                         <form class="glass-panel contact-form" id="contact-form" action="https://formspree.io/f/meokpowv" method="POST" data-testid="contact-form">
+                            <div id="project-guide" hidden>
+                                <p class="section-kicker" data-guide="kicker">Parlons de votre projet</p>
+                                <div id="guide-progress" class="guide-progress" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <p id="guide-step" class="guide-step"></p>
+                                <h3 id="guide-question" tabindex="-1"></h3>
+                                <div id="guide-options"></div>
+                                <div class="guide-actions">
+                                    <button class="guide-link" id="guide-back" type="button" hidden data-guide="back">Retour</button>
+                                    <button class="guide-link" id="guide-mode" type="button" data-guide="direct">Écrire un message libre</button>
+                                </div>
+                            </div>
+                            <input type="hidden" name="project_type" id="guide-type" disabled>
+                            <input type="hidden" name="project_timing" id="guide-timing" disabled>
+                            <div id="guide-message-fields">
                             <div class="form-group">
                                 <label for="name" data-i18n="contact.form.nameLabel">Nom</label>
                                 <input type="text" id="name" name="name" placeholder="Votre nom" required data-testid="input-name" data-i18n-placeholder="contact.form.namePlaceholder">
@@ -338,6 +370,7 @@
                                     <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                                 </svg>
                             </button>
+                            </div>
                             <div id="contact-status" class="form-status hidden" data-testid="form-status" aria-live="polite"></div>
                         </form>
                     </div>
@@ -363,5 +396,75 @@
     </div>
 
     <script defer src="script.js?v=portfolio-copy-1"></script>
+
+<script>
+(() => {
+    const el = id => document.getElementById(id);
+    const guide = el('project-guide');
+    const fields = el('guide-message-fields');
+    const form = el('contact-form');
+    const title = el('guide-question');
+    const options = el('guide-options');
+    const mode = el('guide-mode');
+    const back = el('guide-back');
+    const progress = el('guide-progress');
+    const extra = [el('guide-type'), el('guide-timing')];
+    const copy = {
+        fr: {
+            kicker: 'Parlons de votre projet', back: 'Retour', direct: 'Écrire un message libre', guided: 'Reprendre le parcours guidé',
+            steps: ['De quoi avez-vous besoin ?', 'Quand souhaitez-vous commencer ?', 'Comment puis-je vous recontacter ?'],
+            free: 'Écrivez-moi directement', step: n => 'Étape ' + n + ' sur 3',
+            choices: [['Créer un site ou une plateforme web', 'Créer une application mobile', 'Améliorer un produit existant', 'Explorer une idée ou une collaboration'], ['Dès que possible', 'Dans les prochaines semaines', 'Pas encore décidé']]
+        },
+        en: {
+            kicker: 'Let’s talk about your project', back: 'Back', direct: 'Write a message instead', guided: 'Resume guided questions',
+            steps: ['What do you need?', 'When would you like to start?', 'How can I get back to you?'],
+            free: 'Write to me directly', step: n => 'Step ' + n + ' of 3',
+            choices: [['Build a website or web platform', 'Build a mobile app', 'Improve an existing product', 'Explore an idea or collaboration'], ['As soon as possible', 'In the next few weeks', 'Not sure yet']]
+        }
+    };
+    let step = 0;
+    let isDirect = false;
+    let answers = [];
+    let lang = () => copy[document.documentElement.lang] || copy.fr;
+
+    function render(moveFocus = false) {
+        const t = lang();
+        guide.querySelectorAll('[data-guide]').forEach(node => { node.textContent = t[node.dataset.guide]; });
+        mode.textContent = isDirect ? t.guided : t.direct;
+        back.hidden = isDirect || step === 0;
+        progress.hidden = isDirect;
+        Array.from(progress.children).forEach((segment, i) => segment.classList.toggle('is-current', i <= step));
+        el('guide-step').textContent = isDirect ? '' : t.step(step + 1);
+        title.textContent = isDirect ? t.free : t.steps[step];
+        const contact = isDirect || step === 2;
+        fields.hidden = !contact;
+        form.querySelectorAll('#guide-message-fields input, #guide-message-fields textarea').forEach(input => { input.disabled = !contact; });
+        options.replaceChildren();
+        extra.forEach((input, index) => {
+            input.disabled = isDirect || step !== 2 || answers[index] === undefined;
+            input.value = t.choices[index][answers[index]] || '';
+        });
+        if (!contact) t.choices[step].forEach((label, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'guide-choice';
+            button.textContent = label;
+            button.addEventListener('click', () => { answers[step] = index; step += 1; render(true); });
+            options.append(button);
+        });
+        if (moveFocus) title.focus();
+    }
+    back.addEventListener('click', () => { step -= 1; render(true); });
+    mode.addEventListener('click', () => { isDirect = !isDirect; render(true); });
+    form.addEventListener('reset', () => queueMicrotask(() => { answers = []; step = 0; render(); }));
+    new MutationObserver(() => {
+        const focused = options.contains(document.activeElement);
+        render(focused);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    render();
+    guide.hidden = false;
+})();
+</script>
 </body>
 </html>
